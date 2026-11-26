@@ -4,12 +4,12 @@
   const HOME_LIMIT = 3;
   const PAGE_SIZE = 6;
   const archive = document.getElementById("archive");
-  const projectFiles = new Map();
   let apps = [];
   let appsLoaded = false;
   let appError = "";
   let readerReturn = "#blogs";
   const landing = document.getElementById("landing");
+  const footerHomeLink = document.querySelector(".footer-links .to-top");
   const reader = document.getElementById("reader");
   const postList = document.getElementById("post-list");
   const siteTitle = document.title;
@@ -49,77 +49,9 @@
     return "#";
   }
 
-  function isSafePostFile(file) {
-    const name = String(file || "").trim();
-    return (
-      Boolean(name) &&
-      /\.md$/i.test(name) &&
-      !name.includes("/") &&
-      !name.includes("\\") &&
-      !name.includes("..") &&
-      !/[\u0000-\u001f\u007f]/.test(name)
-    );
-  }
-
-  function postFileUrl(file) {
-    return `./posts/${encodeURIComponent(file)}`;
-  }
-
-  function parseValue(value) {
-    const trimmed = value.trim();
-    if (trimmed === "true") return true;
-    if (trimmed === "false") return false;
-    if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
-      return trimmed
-        .slice(1, -1)
-        .split(",")
-        .map((item) => item.trim().replace(/^["']|["']$/g, ""))
-        .filter(Boolean);
-    }
-    return trimmed.replace(/^["']|["']$/g, "");
-  }
-
   function normalizeTag(tag) {
     const text = String(tag || "").trim();
     return tagAliases[text] || text;
-  }
-
-  function parseFrontmatter(markdown, file) {
-    const normalized = markdown.replace(/\r\n/g, "\n");
-    const match = normalized.match(/^---\n([\s\S]*?)\n---\n?/);
-    const meta = {};
-    let body = normalized;
-
-    if (match) {
-      body = normalized.slice(match[0].length);
-      match[1].split("\n").forEach((line) => {
-        const separatorIndex = line.indexOf(":");
-        if (separatorIndex === -1) return;
-        const key = line.slice(0, separatorIndex).trim();
-        const value = line.slice(separatorIndex + 1);
-        meta[key] = parseValue(value);
-      });
-    }
-
-    const slug = meta.slug || file.replace(/\.md$/i, "");
-    const plainText = body
-      .replace(/```[\s\S]*?```/g, "")
-      .replace(/[#>*_`[\]()-]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    return {
-      slug,
-      title: meta.title || slug,
-      date: meta.date || "",
-      readTime: meta.readTime || `${Math.max(1, Math.round(plainText.length / 500))} 分钟`,
-      tags: Array.isArray(meta.tags) ? meta.tags.map(normalizeTag).filter(Boolean) : [],
-      cover: meta.cover || "",
-      excerpt: meta.excerpt || plainText.slice(0, 120),
-      draft: Boolean(meta.draft),
-      file,
-      body,
-    };
   }
 
   function parseImageMarkdown(text) {
@@ -165,12 +97,13 @@
         continue;
       }
 
-      const fence = line.match(/^```(\w+)?\s*$/);
+      const fence = line.match(/^(`{3,}|~{3,})(.*)$/);
       if (fence) {
-        const language = fence[1] || "text";
+        const language = fence[2].trim().split(/\s+/)[0] || "text";
+        const closingFence = new RegExp("^" + fence[1][0] + "{" + fence[1].length + ",}\\s*$");
         const code = [];
         index += 1;
-        while (index < lines.length && !/^```\s*$/.test(lines[index])) {
+        while (index < lines.length && !closingFence.test(lines[index])) {
           code.push(lines[index]);
           index += 1;
         }
@@ -227,7 +160,7 @@
       while (
         index < lines.length &&
         lines[index].trim() &&
-        !/^```/.test(lines[index]) &&
+        !/^(?:`{3,}|~{3,})/.test(lines[index]) &&
         !/^#{2,3}\s+/.test(lines[index]) &&
         !/^>\s?/.test(lines[index]) &&
         !/^[-*]\s+/.test(lines[index]) &&
@@ -306,8 +239,7 @@
 
   function catalogRows(kind, items) {
     if (items.length) {
-      const warning = kind === "blogs" && loadError ? `<p class="journal-message">${escapeHtml(loadError)}</p>` : "";
-      return warning + items.map(kind === "apps" ? appRow : postRow).join("");
+      return items.map(kind === "apps" ? appRow : postRow).join("");
     }
     if (kind === "apps" && appsLoaded && !appError) {
       return '<div class="app-placeholder"><div class="app-sketch" aria-hidden="true"><span class="app-tile"></span></div><p>第一款应用发布后，会出现在这里。</p></div>';
@@ -380,21 +312,6 @@
     return true;
   }
 
-  function projectFile(file) {
-    if (!projectFiles.has(file)) {
-      const request = fetch("./assets/apps/" + encodeURIComponent(file), {cache: "no-store"})
-        .then(response => {
-          if (!response.ok) throw new Error("应用介绍读取失败");
-          return response.text();
-        }).catch(error => {
-          projectFiles.delete(file);
-          throw error;
-        });
-      projectFiles.set(file, request);
-    }
-    return projectFiles.get(file);
-  }
-
   function projectRelease(app) {
     const url = sanitizeUrl(app.downloadUrl);
     const hasDownload = /^(?:https?:\/\/|\.\/|\/(?!\/))/.test(url);
@@ -408,7 +325,7 @@
     return `<a class="reader-back${atEnd ? " end" : ""}" href="${escapeAttribute(readerReturn)}">返回${label}列表</a>`;
   }
 
-  async function renderProject(slug) {
+  function renderProject(slug) {
     const app = apps.find(item => item.id === slug);
     const back = readerBack("应用");
     if (!app) {
@@ -420,6 +337,8 @@
 
     const link = "#/app/" + escapeAttribute(encodeURIComponent(app.id));
     const cover = coverImage(app, "project-cover");
+    const {html, toc} = renderMarkdown(app.details);
+    const outline = tableOfContents([...toc, {id: "release", level: 2, text: "发布与下载"}], link);
     const stack = Array.isArray(app.stack) ? app.stack.filter(item => typeof item === "string" && item.trim()) : [];
     setPageTitle(app.title);
     reader.innerHTML = `<div class="wrap reader-wrap project-wrap">${back}
@@ -427,35 +346,16 @@
         <div class="project-intro">
           <p class="journal-meta">${[app.platform, app.category, app.demo && "示例应用"].filter(Boolean).map(escapeHtml).join(" · ")}</p>
           <h1 tabindex="-1">${escapeHtml(app.title)}</h1>
-          <p class="project-summary">${escapeHtml(app.description || "")}</p>
+          ${app.description && !app.descriptionFromBody ? `<p class="project-summary">${escapeHtml(app.description)}</p>` : ""}
           ${stack.length ? `<dl class="project-stack"><dt>${app.demo ? "拟用技术" : "技术栈"}</dt><dd>${stack.map(escapeHtml).join(" · ")}</dd></dl>` : ""}
         </div>${cover}
       </header>
       <div class="reading-layout">
-        <article class="reader-prose"><div class="project-body">正在读取应用介绍…</div>${projectRelease(app)}</article>
-        <aside class="project-outline"></aside>
+        <article class="reader-prose"><div class="project-body">${html}</div>${projectRelease(app)}</article>
+        <aside class="project-outline">${outline}</aside>
       </div>
       ${readerBack("应用", true)}
     </div>`;
-    const body = reader.querySelector(".project-body");
-    const outline = reader.querySelector(".project-outline");
-    let markdown = app.details || "";
-    let failed = false;
-    if (app.file) {
-      try {
-        if (!isSafePostFile(app.file)) throw new Error("无效的文件名");
-        markdown = await projectFile(app.file);
-      } catch {
-        failed = true;
-      }
-    }
-    // A slow response can arrive after the visitor opens another project.
-    if (!body.isConnected) return;
-    const {html, toc} = renderMarkdown(markdown);
-    body.innerHTML = (failed ? "<p>应用介绍暂时无法读取，请刷新重试。</p>" : "") + html;
-    outline.innerHTML = tableOfContents([...toc, {id: "release", level: 2, text: "发布与下载"}], link);
-    const section = location.hash.split("/")[3];
-    if (section) focusSection(section);
   }
 
   function renderReader(slug) {
@@ -550,6 +450,7 @@
     archive.hidden = !archiveRoute;
     reader.hidden = !detailRoute;
     landing.hidden = detailRoute || archiveRoute;
+    footerHomeLink.textContent = landing.hidden || kind === "tag" ? "返回首页" : "返回顶部";
 
     if (archiveRoute) {
       displayedDetail = null;
@@ -610,25 +511,9 @@
     try {
       const manifest = await fetch("./posts/index.json", { cache: "no-store" });
       if (!manifest.ok) throw new Error("无法读取文章目录。");
-      const { posts: files } = await manifest.json();
-      const names = files.filter(isSafePostFile);
-      const items = [];
-      const batchSize = 4;
-      let failed = 0;
-      for (let start = 0; start < names.length; start += batchSize) {
-        const batch = names.slice(start, start + batchSize);
-        const results = await Promise.allSettled(batch.map(async file => {
-          const response = await fetch(postFileUrl(file), { cache: "no-store" });
-          if (!response.ok) throw new Error("无法读取文章。");
-          return parseFrontmatter(await response.text(), file);
-        }));
-        for (const result of results) {
-          if (result.status === "fulfilled") items.push(result.value);
-          else failed++;
-        }
-      }
-      if (failed) loadError = `有 ${failed} 篇文章暂时无法读取，请刷新重试。`;
-      posts = items.filter(item => !item.draft).sort((a, b) => b.date.localeCompare(a.date));
+      const catalog = await manifest.json();
+      if (!Array.isArray(catalog.posts)) throw new Error("文章目录格式错误。");
+      posts = catalog.posts;
     } catch {
       loadError = "文章读取失败，请刷新页面重试。";
     }
@@ -645,9 +530,9 @@
     try {
       const response = await fetch("./assets/apps.json", {cache: "no-store"});
       if (!response.ok) throw new Error();
-      const items = await response.json();
-      apps = items.filter(app => app && typeof app.id === "string" && typeof app.title === "string" && !app.draft)
-        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      const catalog = await response.json();
+      if (!Array.isArray(catalog)) throw new Error("应用目录格式错误。");
+      apps = catalog;
     } catch {
       appError = "应用读取失败，请刷新页面重试。";
     }

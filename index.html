@@ -8,10 +8,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>应用与文章 · jesseliu</title>
   <link rel="icon" type="image/png" href="./assets/images/site/avatar.png">
-  <link rel="stylesheet" href="./styles.css?v=interface-1">
+  <link rel="stylesheet" href="./styles.css?v=footer-icons">
   <link rel="stylesheet" href="./article.css?v=interface-1">
-  <script src="./app.js?v=interface-1" defer></script>
-  <script src="./search.js?v=interface-1" defer></script>
+  <script src="./app.js?v=footer-contact" defer></script>
+  <script src="./search.js?v=markdown-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -42,7 +42,7 @@
         <div class="wrap hero-inner">
           <div class="hero-copy">
             <p class="hello" lang="en">HELLO, I’M JESSE</p>
-            <h1 id="hero-title" lang="en"><span>Coding is a struggle,</span> <span>and so is life<b>.</b></span></h1>
+            <h1 id="hero-title" lang="en"><span>Coding is a struggle<span class="hero-comma">,</span></span> <span>and so is life<b>.</b></span></h1>
             <p class="hero-description"><span>我想做一些自己会用的小工具，</span><span>也在这里记录折腾技术的过程。</span></p>
           </div>
           <button class="keyboard-art" type="button" data-search-launch aria-labelledby="find-title" aria-haspopup="dialog" aria-controls="finder">
@@ -82,14 +82,20 @@
     <noscript><p class="noscript">请启用 JavaScript 以浏览应用、阅读文章和使用搜索。</p></noscript>
   </main>
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <p class="footer-credit"><span>© 2026 jesseliu</span></p>
-      <nav class="footer-links" aria-label="联系与导航">
-        <a href="https://github.com/jesseliu26">GitHub</a>
-        <a href="mailto:jesseliu26@gmail.com">邮箱</a>
-        <a class="to-top" href="#home">返回首页</a>
-      </nav>
-    </div>
+    <nav class="wrap footer-links" aria-label="联系与导航">
+      <a class="contact-icon" href="https://github.com/jesseliu26" aria-label="jesseliu26 的 GitHub 主页" title="GitHub">
+        <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.67 7.67 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+      <a class="contact-icon" href="mailto:jesseliu26@gmail.com" aria-label="给 jesseliu26 发邮件" title="邮箱">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+          <path d="m3.5 6 8.5 6.5L20.5 6"/>
+        </svg>
+      </a>
+      <a class="to-top" href="#home">返回顶部</a>
+    </nav>
   </footer>
   <dialog id="finder" class="finder" aria-labelledby="find-title">
     <h2 id="find-title" class="sr-only">搜索应用或文章</h2>

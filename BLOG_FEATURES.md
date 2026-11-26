@@ -2,6 +2,8 @@
 
 ## 当前界面
 
+写博客在 `posts/` 新建 Markdown，发布应用在 `apps/` 新建 Markdown。目录、详情和搜索随部署自动更新，操作示例见 [写作说明](./README.md)。
+
 首页简介、标语和导航在 `index.html` 中编辑。首页每栏最多展示 3 项，完整列表每页 6 项。点击键帽、搜索按钮或按 ⌘K / Ctrl+K 可以搜索应用和文章。
 
 | 界面位置 | apps | blogs |
@@ -23,7 +25,7 @@
 - [x] 静态个人博客基础页面，可以部署到 GitHub Pages。
 - [x] 顶部导航已移除，页面保留左侧作者信息面板并直接进入文章列表。
 - [x] Hash 路由：`#/`、`#/tag/:tag`、`#/post/:slug`。
-- [x] Markdown 文章系统：通过 `posts/index.json` 管理文章列表，并读取 `posts/*.md`。
+- [x] Markdown 文章系统，文章源文件位于 `posts/*.md`。
 - [x] 文章 front matter：支持 `title`、`date`、`readTime`、`tags`、`theme`、`excerpt`。
 - [x] 首页文章卡片：标题、日期、阅读时间、摘要、栏目和自动生成封面。
 - [x] 文章搜索：可按标题、摘要、栏目和正文内容搜索。

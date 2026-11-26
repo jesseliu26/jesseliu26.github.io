@@ -38,7 +38,7 @@
     }));
     const apps = (window.catalogApps || []).map(app => ({
       title: app.title, hash: "#/app/" + encodeURIComponent(app.id), kind: "应用",
-      terms: [app.title, app.category, app.platform, app.description, ...(Array.isArray(app.stack) ? app.stack : [])].join(" "),
+      terms: [app.title, app.category, app.platform, app.description, app.details, ...(Array.isArray(app.stack) ? app.stack : [])].join(" "),
     }));
     results = [...apps, ...articles, ...sections].filter(entry => {
       const terms = normalize(entry.terms);
