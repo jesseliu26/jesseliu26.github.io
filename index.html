@@ -1,77 +1,107 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="jesseliu 的个人博客，记录技术、札记和个人介绍。"
-    />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
-    />
-    <title>jesseliu | 个人博客</title>
-    <link rel="stylesheet" href="./styles.css?v=20260531-profile-panel" />
-  </head>
-  <body>
-    <a class="skip-link" href="#content">跳到正文</a>
-
-    <header class="site-header">
-      <a class="brand" href="#/">
-        <span class="brand-mark">JL</span>
-        <span>
-          <strong id="brandName">jesseliu</strong>
-          <small id="brandSubtitle">Something for nothing。</small>
-        </span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="jesseliu 的个人主页，记录技术实践，分享自己开发的应用。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>应用与文章 · jesseliu</title>
+  <link rel="icon" type="image/png" href="./assets/images/site/avatar.png">
+  <link rel="stylesheet" href="./styles.css?v=interface-1">
+  <link rel="stylesheet" href="./article.css?v=interface-1">
+  <script src="./app.js?v=interface-1" defer></script>
+  <script src="./search.js?v=interface-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="topbar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#home" aria-label="jesseliu 的首页">
+        <img class="brand-avatar" src="./assets/images/site/avatar.png" alt="" width="32" height="32">
+        <span>jesseliu</span>
       </a>
-
-      <div class="header-actions">
-        <button class="icon-button" id="themeToggle" type="button" aria-label="切换主题">
-          <span id="themeIcon" aria-hidden="true">暗</span>
-        </button>
+      <div class="nav-group">
+        <nav class="page-nav" aria-label="主导航">
+          <a class="nav-link" href="#home" aria-current="location">首页</a>
+          <a class="nav-link" href="#apps">apps</a>
+          <a class="nav-link" href="#blogs">blogs</a>
+        </nav>
+        <div class="nav-search">
+          <button class="search-launch" type="button" data-search-launch aria-labelledby="find-title" aria-haspopup="dialog" aria-controls="finder" aria-keyshortcuts="Control+k Meta+k">
+            <span class="lens" aria-hidden="true"></span>
+            <kbd class="key-hint" aria-hidden="true"><span data-modifier>⌘</span> K</kbd>
+          </button>
+        </div>
       </div>
-    </header>
-
-    <div class="app-shell">
-      <aside class="profile-panel" aria-label="作者介绍">
-        <img id="avatarImage" class="avatar" alt="jesseliu 个人头像" />
-        <div class="profile-copy">
-          <h1 id="profileTitle">Talk is cheap,
-Show me the code.</h1>
-        </div>
-
-        <div class="profile-links">
-          <a id="githubLink" href="https://github.com/jesseliu26" target="_blank" rel="noreferrer">GitHub: https://github.com/jesseliu26</a>
-          <a id="emailLink" href="mailto:jesseliu26@gmail.com">Email: jesseliu26@gmail.com</a>
-        </div>
-
-        <dl class="site-stats">
-          <div>
-            <dt>文章</dt>
-            <dd id="postCount">0</dd>
-          </div>
-          <div>
-            <dt>标签</dt>
-            <dd id="tagCount">0</dd>
-          </div>
-          <div>
-            <dt>部署</dt>
-            <dd id="deploymentStatus">已上线</dd>
-          </div>
-        </dl>
-      </aside>
-
-      <main class="content" id="content" tabindex="-1">
-        <div id="view"></div>
-      </main>
     </div>
-
-    <footer class="site-footer">
-      <span>由 HTML、CSS、JavaScript、Markdown、GitHub Pages、Just the Docs 主题和 JetBrains Mono 字体驱动。</span>
-      <a href="#/">返回首页</a>
-    </footer>
-
-    <script src="./app.js?v=20260531-profile-panel"></script>
-  </body>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="landing">
+      <section id="home" class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="hello" lang="en">HELLO, I’M JESSE</p>
+            <h1 id="hero-title" lang="en"><span>Coding is a struggle,</span> <span>and so is life<b>.</b></span></h1>
+            <p class="hero-description"><span>我想做一些自己会用的小工具，</span><span>也在这里记录折腾技术的过程。</span></p>
+          </div>
+          <button class="keyboard-art" type="button" data-search-launch aria-labelledby="find-title" aria-haspopup="dialog" aria-controls="finder">
+            <span class="key-photo" aria-hidden="true"></span>
+            <span class="art-tick first" aria-hidden="true"></span><span class="art-tick last" aria-hidden="true"></span>
+            <span class="art-caption" aria-hidden="true">点按键帽，快速搜索</span>
+          </button>
+        </div>
+      </section>
+      <section id="apps" class="catalog-section" aria-labelledby="work-title">
+        <div class="wrap catalog-layout">
+          <div><h2 class="section-title" id="work-title">apps</h2>
+            <a class="archive-link" href="#apps/all" id="apps-more" hidden>查看全部应用</a>
+          </div>
+          <div id="app-list" aria-live="polite"><p>正在读取应用…</p></div>
+        </div>
+      </section>
+      <section id="blogs" class="catalog-section" aria-labelledby="blog-title">
+        <div class="wrap catalog-layout">
+          <div><h2 class="section-title" id="blog-title">blogs</h2>
+            <a class="archive-link" href="#blogs/all" id="blogs-more" hidden>查看全部文章</a>
+          </div>
+          <div id="post-list" aria-live="polite"><p>正在读取文章…</p></div>
+        </div>
+      </section>
+    </div>
+    <section id="archive" class="wrap archive-view" hidden aria-labelledby="archive-title">
+      <a class="reader-back" id="archive-back" href="#home">返回首页</a>
+      <header class="archive-heading">
+        <h1 id="archive-title" tabindex="-1"></h1>
+        <p id="archive-count"></p>
+      </header>
+      <div id="archive-list"></div>
+      <nav id="archive-pages" class="archive-pages" aria-label="列表分页" hidden></nav>
+    </section>
+    <section id="reader" hidden aria-label="文章阅读"></section>
+    <noscript><p class="noscript">请启用 JavaScript 以浏览应用、阅读文章和使用搜索。</p></noscript>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="footer-credit"><span>© 2026 jesseliu</span></p>
+      <nav class="footer-links" aria-label="联系与导航">
+        <a href="https://github.com/jesseliu26">GitHub</a>
+        <a href="mailto:jesseliu26@gmail.com">邮箱</a>
+        <a class="to-top" href="#home">返回首页</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog id="finder" class="finder" aria-labelledby="find-title">
+    <h2 id="find-title" class="sr-only">搜索应用或文章</h2>
+    <div class="find-bar">
+      <span class="lens" aria-hidden="true"></span>
+      <input id="find-input" class="find-input" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search"
+             role="combobox" aria-labelledby="find-title" aria-autocomplete="list" aria-expanded="true" aria-controls="find-results" autofocus>
+      <button type="button" class="round-close find-close" data-dismiss aria-label="关闭搜索"></button>
+    </div>
+    <ul class="find-results" id="find-results" role="listbox" aria-label="搜索结果"></ul>
+    <p class="empty-result" hidden>没有找到匹配内容。试试应用名称、文章标题或分类。</p>
+    <p class="find-status" role="status" aria-live="polite"></p>
+  </dialog>
+</body>
 </html>
